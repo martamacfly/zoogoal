@@ -43,3 +43,7 @@ python -m http.server 8791
 ```
 
 Y abre http://localhost:8791
+
+## Licencia
+
+[MIT](LICENSE): puedes usar, modificar y compartir el código si mantienes el aviso de autoría.
