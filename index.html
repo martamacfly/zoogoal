@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fútbol animal</title>
+<meta name="description" content="Juego de fútbol uno contra uno con animales. Contra la máquina o entre dos, en el móvil o en el ordenador.">
+<meta name="theme-color" content="#14603f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Fútbol animal">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fútbol animal">
+<meta property="og:description" content="Elige animal y equipo, cambia la pelota en pleno partido y marca más goles que el rival.">
+<meta property="og:url" content="https://martamacfly.github.io/zoogoal/">
+<meta property="og:image" content="https://martamacfly.github.io/zoogoal/icons/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap">
+<link rel="stylesheet" href="styles.css"></head><body>
+<header><h1>Fútbol animal</h1><button id="pause" disabled>Pausa</button><button id="snd" aria-pressed="true">Sonido: sí</button></header>
+<div id="stage">
+ <canvas id="game" tabindex="0" aria-label="Campo de juego"></canvas>
+ <div id="hud"><b id="s0"><small id="n0"></small> <span id="g0">0</span></b><b id="clock">1:30</b><b id="s1"><span id="g1">0</span> <small id="n1"></small></b></div>
+ <div id="toast" class="big" role="status"></div>
+ <div id="menu">
+  <div class="seg" id="mode"><button data-v="1">1 jugador</button><button data-v="2">2 jugadores</button></div>
+  <div class="seg" id="lvl"><button data-v="0">Fácil</button><button data-v="1">Normal</button><button data-v="2">Difícil</button></div>
+  <div id="vs"><button id="t0"><canvas></canvas><span></span></button><b>contra</b><button id="t1"><canvas></canvas><span></span></button></div>
+  <button id="go">Jugar</button>
+ </div>
+</div>
+<div id="pad">
+ <div data-p="0" role="group" aria-label="Controles del jugador 1"><span>Jugador 1</span>
+  <button data-k="left" aria-label="Izquierda"><svg viewBox="0 0 24 24"><path d="M17 3v18L4 12z" fill="currentColor"/></svg></button><button data-k="right" aria-label="Derecha"><svg viewBox="0 0 24 24"><path d="M7 3v18l13-9z" fill="currentColor"/></svg></button>
+  <button data-k="jump">Saltar</button><button data-k="kick">Patear</button></div>
+ <div data-p="1" role="group" aria-label="Controles del jugador 2"><span>Jugador 2</span>
+  <button data-k="left" aria-label="Izquierda"><svg viewBox="0 0 24 24"><path d="M17 3v18L4 12z" fill="currentColor"/></svg></button><button data-k="right" aria-label="Derecha"><svg viewBox="0 0 24 24"><path d="M7 3v18l13-9z" fill="currentColor"/></svg></button>
+  <button data-k="jump">Saltar</button><button data-k="kick">Patear</button></div>
+</div>
+<p id="keys"></p>
+
+<section id="ball"><div class="in"><h2>Taller de la pelota</h2><p>Cámbiala cuando quieras: el partido usa la nueva al instante.</p>
+ <div class="lab"><canvas id="test" role="img" aria-label="Prueba de rebote de la pelota"></canvas>
+ <div id="ctl"><div class="pick" id="balls"></div>
+  <label class="sl" for="size">Tamaño<input type="range" id="size" min="14" max="46"><output id="osize"></output></label>
+  <label class="sl" for="bounce">Rebote<input type="range" id="bounce" min="20" max="98"><output id="obounce"></output></label>
+  <label class="sl" for="weight">Peso<input type="range" id="weight" min="1" max="10"><output id="oweight"></output></label>
+  <div id="cols" role="group" aria-label="Color"></div>
+  <div class="row"><button id="rnd">Pelota sorpresa</button><label class="chk" for="crazy"><input type="checkbox" id="crazy">Pelota loca: cambia sola cada 8 segundos</label></div>
+ </div></div></div></section>
+<section id="team"><div class="in"><h2>Elige tu equipo</h2><div class="two">
+ <div><h3 id="h0"></h3><div class="pick t" id="e0" role="group" aria-label="Equipo"></div><p id="j0"></p><div class="pick" id="a0" role="group" aria-label="Animal"></div><div class="st" id="st0"></div></div>
+ <div><h3 id="h1"></h3><div class="pick t" id="e1" role="group" aria-label="Equipo"></div><p id="j1"></p><div class="pick" id="a1" role="group" aria-label="Animal"></div><div class="st" id="st1"></div></div></div></div></section>
+<footer><div id="app" hidden><button id="inst">Instalar el juego</button><p id="ios" hidden>Para instalarlo en el iPhone o iPad, pulsa Compartir y luego «Añadir a pantalla de inicio».</p></div>
+<a href="https://github.com/martamacfly/zoogoal">Código en GitHub</a></footer>
+
+<script src="game.js" defer></script>
+</body></html>
